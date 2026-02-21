@@ -3,23 +3,45 @@ import { Link, useLocation } from "react-router-dom";
 import { useFleet } from "@/context/FleetContext";
 import {
   LayoutDashboard, Truck, Route, Wrench, Fuel, Users, BarChart3,
-  LogOut, Menu, X, ChevronRight
+  LogOut, Menu, X, ChevronRight, MessageSquare
 } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
 
-const navItems = [
-  { path: "/dashboard", label: "Command Center", icon: LayoutDashboard },
-  { path: "/vehicles", label: "Vehicle Registry", icon: Truck },
-  { path: "/trips", label: "Trip Dispatcher", icon: Route },
-  { path: "/maintenance", label: "Maintenance", icon: Wrench },
-  { path: "/fuel", label: "Fuel & Expenses", icon: Fuel },
-  { path: "/drivers", label: "Drivers", icon: Users },
-  { path: "/analytics", label: "Analytics", icon: BarChart3 },
+interface NavItem {
+  path: string;
+  label: string;
+  icon: typeof LayoutDashboard;
+  feature: string;
+  showBadge?: boolean;
+}
+
+const allNavItems: NavItem[] = [
+  { path: "/dashboard", label: "Command Center", icon: LayoutDashboard, feature: "dashboard" },
+  { path: "/vehicles", label: "Vehicle Registry", icon: Truck, feature: "vehicles" },
+  { path: "/trips", label: "Trip Dispatcher", icon: Route, feature: "trips" },
+  { path: "/maintenance", label: "Maintenance", icon: Wrench, feature: "maintenance" },
+  { path: "/fuel", label: "Fuel & Expenses", icon: Fuel, feature: "fuel" },
+  { path: "/drivers", label: "Drivers", icon: Users, feature: "drivers" },
+  { path: "/analytics", label: "Analytics", icon: BarChart3, feature: "analytics" },
+  { path: "/requests", label: "Requests", icon: MessageSquare, feature: "requests", showBadge: true },
+];
+
+// Special nav items for drivers
+const driverNavItems: NavItem[] = [
+  { path: "/dashboard", label: "My Dashboard", icon: LayoutDashboard, feature: "dashboard" },
+  { path: "/trips", label: "My Trips", icon: Route, feature: "my-trips" },
+  { path: "/requests", label: "My Requests", icon: MessageSquare, feature: "my-requests" },
 ];
 
 export default function AppLayout({ children }: { children: ReactNode }) {
-  const { user, logout } = useFleet();
+  const { user, logout, canAccess, requests } = useFleet();
   const location = useLocation();
   const [sidebarOpen, setSidebarOpen] = useState(false);
+
+  // Get nav items based on user role
+  const navItems = user?.role === "Driver" 
+    ? driverNavItems 
+    : allNavItems.filter(item => canAccess(item.feature));
 
   return (
     <div className="flex h-screen overflow-hidden bg-background">
@@ -49,6 +71,10 @@ export default function AppLayout({ children }: { children: ReactNode }) {
           <nav className="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
             {navItems.map(item => {
               const active = location.pathname === item.path;
+              const pendingRequests = item.showBadge && (user?.role === "Admin" || user?.role === "Manager") 
+                ? requests.filter(r => r.status === "Pending").length 
+                : 0;
+              
               return (
                 <Link
                   key={item.path}
@@ -62,7 +88,12 @@ export default function AppLayout({ children }: { children: ReactNode }) {
                 >
                   <item.icon className={`w-4.5 h-4.5 ${active ? "text-primary" : "text-muted-foreground group-hover:text-foreground"}`} />
                   {item.label}
-                  {active && <ChevronRight className="w-3.5 h-3.5 ml-auto text-muted-foreground" />}
+                  {pendingRequests > 0 && (
+                    <Badge variant="destructive" className="ml-auto text-[10px] h-5 px-1.5">
+                      {pendingRequests}
+                    </Badge>
+                  )}
+                  {active && !pendingRequests && <ChevronRight className="w-3.5 h-3.5 ml-auto text-muted-foreground" />}
                 </Link>
               );
             })}

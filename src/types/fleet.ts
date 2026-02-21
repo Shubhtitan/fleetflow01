@@ -32,6 +32,8 @@ export interface Trip {
   id: string;
   vehicleId: string;
   driverId: string;
+  assignedUserId?: string; // User ID of the assigned driver (from User accounts)
+  assignedUserName?: string; // Display name of assigned user
   origin: string;
   destination: string;
   cargoWeight: number;
@@ -64,7 +66,29 @@ export interface FuelLog {
 
 export interface User {
   id: string;
+  username: string;
   email: string;
   name: string;
-  role: "Manager" | "Dispatcher" | "Safety Officer" | "Financial Analyst";
+  role: "Manager" | "Dispatcher" | "Driver" | "Admin";
+  avatar?: string;
+  createdAt: string;
+  driverId?: string; // Link to driver profile for Driver role users
+}
+
+export type RequestStatus = "Pending" | "Approved" | "Rejected";
+export type RequestType = "Leave" | "Vehicle Change" | "Route Change" | "Maintenance" | "Trip Assignment" | "Other";
+
+export interface UserRequest {
+  id: string;
+  userId: string;
+  userName: string;
+  userRole: string;
+  type: RequestType;
+  title: string;
+  description: string;
+  status: RequestStatus;
+  createdAt: string;
+  respondedAt?: string;
+  respondedBy?: string;
+  response?: string;
 }

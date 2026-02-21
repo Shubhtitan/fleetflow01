@@ -12,11 +12,11 @@ export const mockVehicles: Vehicle[] = [
 
 // Mock Drivers
 export const mockDrivers: Driver[] = [
-  { id: "d1", name: "Alex Kumar", licenseNumber: "DL-0420110001234", licenseExpiry: "2026-08-15", category: "Truck", status: "Available", safetyScore: 92, tripsCompleted: 145, phone: "+91-9876543210" },
-  { id: "d2", name: "Priya Sharma", licenseNumber: "DL-0420110005678", licenseExpiry: "2025-03-20", category: "Van", status: "On Duty", safetyScore: 88, tripsCompleted: 98, phone: "+91-9876543211" },
-  { id: "d3", name: "Raj Patel", licenseNumber: "DL-0420110009012", licenseExpiry: "2024-11-30", category: "Truck", status: "Available", safetyScore: 75, tripsCompleted: 210, phone: "+91-9876543212" },
+  { id: "d1", name: "Alex Kumar", licenseNumber: "DL-0420110001234", licenseExpiry: "2028-08-15", category: "Truck", status: "Available", safetyScore: 92, tripsCompleted: 145, phone: "+91-9876543210" },
+  { id: "d2", name: "Priya Sharma", licenseNumber: "DL-0420110005678", licenseExpiry: "2028-03-20", category: "Van", status: "On Duty", safetyScore: 88, tripsCompleted: 98, phone: "+91-9876543211" },
+  { id: "d3", name: "Raj Patel", licenseNumber: "DL-0420110009012", licenseExpiry: "2028-11-30", category: "Truck", status: "Available", safetyScore: 75, tripsCompleted: 210, phone: "+91-9876543212" },
   { id: "d4", name: "Sneha Reddy", licenseNumber: "DL-0420110003456", licenseExpiry: "2027-01-10", category: "Van", status: "Suspended", safetyScore: 45, tripsCompleted: 32, phone: "+91-9876543213" },
-  { id: "d5", name: "Vikram Singh", licenseNumber: "DL-0420110007890", licenseExpiry: "2026-05-25", category: "Bike", status: "Off Duty", safetyScore: 95, tripsCompleted: 320, phone: "+91-9876543214" },
+  { id: "d5", name: "Vikram Singh", licenseNumber: "DL-0420110007890", licenseExpiry: "2028-05-25", category: "Bike", status: "Off Duty", safetyScore: 95, tripsCompleted: 320, phone: "+91-9876543214" },
 ];
 
 // Mock Trips

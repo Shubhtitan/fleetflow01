@@ -1,73 +1,98 @@
-# Welcome to your Lovable project
+# FleetFlow - Fleet Management System
 
-## Project info
+A modern, role-based fleet management application built with React, TypeScript, and Tailwind CSS.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+## Features
 
-## How can I edit this code?
+### Role-Based Access Control
+- **Admin/Manager**: Full access to all features, can manage requests from users
+- **Dispatcher**: Access to Dashboard, Vehicles, Drivers, and Trips management
+- **Driver**: Personal dashboard, view assigned trips, submit requests to management
 
-There are several ways of editing your application.
+### Core Modules
+- **Dashboard**: Real-time fleet overview with KPIs and status tracking
+- **Vehicle Registry**: Manage fleet vehicles, track status and maintenance
+- **Trip Dispatcher**: Create, assign, and track trips with cargo management
+- **Maintenance**: Schedule and track vehicle maintenance logs
+- **Fuel & Expenses**: Monitor fuel consumption and costs
+- **Drivers**: Manage driver profiles, licenses, and safety scores
+- **Analytics**: Fleet performance insights and reporting
+- **Requests**: User request system for leave, vehicle changes, etc.
 
-**Use Lovable**
+### User Management
+- Secure login with username/password authentication
+- User registration with role selection
+- Unique accounts with personalized dashboards
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+## Demo Accounts
 
-Changes made via Lovable will be committed automatically to this repo.
+| Role | Username | Password |
+|------|----------|----------|
+| Admin | `admin` | `admin123` |
+| Manager | `john.manager` | `john@123` |
+| Dispatcher | `sarah.dispatch` | `sarah@123` |
+| Driver | `mike.driver` | `mike@123` |
 
-**Use your preferred IDE**
+## Tech Stack
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+- **React 18** - UI library
+- **TypeScript** - Type safety
+- **Vite** - Build tool and dev server
+- **Tailwind CSS** - Utility-first styling
+- **shadcn/ui** - UI component library
+- **React Router** - Client-side routing
+- **TanStack Query** - Data fetching and caching
+- **Lucide React** - Icon library
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+## Getting Started
 
-Follow these steps:
+### Prerequisites
+- Node.js 18+ 
+- npm or bun
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+### Installation
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+```bash
+# Clone the repository
+git clone https://github.com/Maneesh1808/chic-connect-forge.git
 
-# Step 3: Install the necessary dependencies.
-npm i
+# Navigate to project directory
+cd chic-connect-forge
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
+# Install dependencies
+npm install
+
+# Start development server
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+The app will be available at `http://localhost:8080`
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+### Available Scripts
 
-**Use GitHub Codespaces**
+```bash
+npm run dev      # Start development server
+npm run build    # Build for production
+npm run preview  # Preview production build
+npm run lint     # Run ESLint
+npm run test     # Run tests
+```
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+## Project Structure
 
-## What technologies are used for this project?
+```
+src/
+├── components/     # Reusable UI components
+│   └── ui/         # shadcn/ui components
+├── context/        # React context (FleetContext)
+├── data/           # Mock data
+├── hooks/          # Custom React hooks
+├── lib/            # Utility functions
+├── pages/          # Page components
+├── test/           # Test files
+└── types/          # TypeScript type definitions
+```
 
-This project is built with:
+## License
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+MIT License

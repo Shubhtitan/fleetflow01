@@ -1,20 +1,36 @@
 import { useState } from "react";
 import { useFleet } from "@/context/FleetContext";
-import { Truck, Lock, Mail, AlertCircle } from "lucide-react";
+import { Truck, Lock, User, AlertCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Link } from "react-router-dom";
 
 export default function LoginPage() {
   const { login } = useFleet();
-  const [email, setEmail] = useState("");
+  const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
-    if (!login(email, password)) {
-      setError("Invalid email or password");
+    
+    if (!username.trim() || !password.trim()) {
+      setError("Please enter both username and password");
+      return;
+    }
+    
+    setIsLoading(true);
+    try {
+      const success = await login(username, password);
+      if (!success) {
+        setError("Invalid username or password");
+      }
+    } catch (err) {
+      setError("An error occurred. Please try again.");
+    } finally {
+      setIsLoading(false);
     }
   };
 
@@ -48,14 +64,14 @@ export default function LoginPage() {
             )}
 
             <div className="space-y-2">
-              <label className="text-sm font-medium text-foreground">Email</label>
+              <label className="text-sm font-medium text-foreground">Username</label>
               <div className="relative">
-                <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                <User className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
                 <Input
-                  type="email"
-                  placeholder="manager@fleetflow.com"
-                  value={email}
-                  onChange={e => setEmail(e.target.value)}
+                  type="text"
+                  placeholder="Enter your username"
+                  value={username}
+                  onChange={e => setUsername(e.target.value)}
                   className="pl-10 bg-secondary border-border"
                   required
                 />
@@ -77,15 +93,25 @@ export default function LoginPage() {
               </div>
             </div>
 
-            <Button type="submit" className="w-full">
-              Sign In
+            <Button type="submit" className="w-full" disabled={isLoading}>
+              {isLoading ? "Signing In..." : "Sign In"}
             </Button>
           </form>
 
           <div className="mt-5 pt-4 border-t border-border">
-            <p className="text-xs text-muted-foreground text-center">
-              Demo credentials: <span className="text-foreground font-medium">manager@fleetflow.com</span> / <span className="text-foreground font-medium">admin123</span>
+            <p className="text-sm text-muted-foreground text-center mb-4">
+              Don't have an account?{" "}
+              <Link to="/signup" className="text-primary hover:underline font-medium">
+                Sign up
+              </Link>
             </p>
+            <p className="text-xs text-muted-foreground text-center mb-2">Demo Accounts:</p>
+            <div className="text-xs text-center space-y-1">
+              <p><span className="text-foreground font-medium">admin</span> / <span className="text-foreground font-medium">admin123</span> (Admin)</p>
+              <p><span className="text-foreground font-medium">john.manager</span> / <span className="text-foreground font-medium">john@123</span> (Manager)</p>
+              <p><span className="text-foreground font-medium">sarah.dispatch</span> / <span className="text-foreground font-medium">sarah@123</span> (Dispatcher)</p>
+              <p><span className="text-foreground font-medium">mike.driver</span> / <span className="text-foreground font-medium">mike@123</span> (Driver)</p>
+            </div>
           </div>
         </div>
       </div>
